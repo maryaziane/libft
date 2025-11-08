@@ -6,7 +6,7 @@
 /*   By: mziane <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 01:26:00 by mziane            #+#    #+#             */
-/*   Updated: 2025/10/26 01:26:03 by mziane           ###   ########.fr       */
+/*   Updated: 2025/11/06 18:38:04 by mziane           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,18 @@
 
 char	*ft_strrchr(const char *s, int c)
 {
-	size_t	i;
+	char	a;
+	char	*ptr;
 
-	i = 0;
-	while (s[i])
-		i++;
-	while (i > 0)
+	ptr = NULL;
+	a = (char)c;
+	while (*s)
 	{
-		i--;
-		if (s[i] == (char)c)
-			return ((char *)&s[i]);
+		if (*s == a)
+			ptr = (char *)s;
+		s++;
 	}
-	if (s[i] == (char)c)
-		return ((char *)&s[i]);
-	return (NULL);
+	if (*s == a)
+		return ((char *)s);
+	return (ptr);
 }
